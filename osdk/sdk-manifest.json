@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166Dom",
+  "ontologySha256": "84d850307ac30b06e7dc25ccacb6ec7133a88d018d6d087bb148c376bdfae751",
+  "ontologyMetadataSha256": "8a7cdfffc174bdd08e5e8cf76be8aa488f334847d47c1eed8fa7379e8f5f63f6",
+  "sdkTreeSha256": "10212fb2586468790e6562508ab8efe102685786f10dfb7b980b5defbc7614f3",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8ca8671efa298a88a2105d75dc9919c7d8fb2171487af6390c19b0a262575b0c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4d753a8cd3920286ad1eafd6db07d502e8b359d51b9255e3ab8b6eef13eb98df"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "122145b82bb72577d5029e7fa83a1367fed27ff17a193bef3d71d669f34f23e2"
+    },
+    {
+      "path": "sdk/ontology/actions/abrirContratacionPublica.ts",
+      "sha256": "b8c6d56f345b59d61ca1a849e549b97a077c9fc53f491611707d02cf3ea6ee05"
+    },
+    {
+      "path": "sdk/ontology/actions/actualizarEstadoRegistroMercantil.ts",
+      "sha256": "4c4330e2043b69c05cadd11f635c871d4c270eb0781729d672fb0095ba8517d5"
+    },
+    {
+      "path": "sdk/ontology/actions/desplegarGobernadorMercadoEntrada.ts",
+      "sha256": "01dce6a533878486c34b2d82805f1d67afbb4b167b565765752ddc1f8df18ae2"
+    },
+    {
+      "path": "sdk/ontology/actions/ejecutarAuditoriaCumplimiento.ts",
+      "sha256": "bb9942d628ad2952ebe9dbf1fa3815c1081c1dcde4dd382bce1604a45bacf4f1"
+    },
+    {
+      "path": "sdk/ontology/actions/registrarProveedorRpe.ts",
+      "sha256": "5f722046d19fa1bd35d39d6589906c2b15754d026ba25abfdf4ef96e8c98b8a0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2ecc1a8f2c50ceb48ef383b5d583a8ee27389eea35433f198401d04276fe4863"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "721ca786e0e7aa4bc49c2135990bff88b8490df7dff567c307bd69f55a7c0f9c"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditoriaCumplimiento.ts",
+      "sha256": "0320d75c793e62e71a8ffd50db333aa14bcce30eaa04026cf5962f81200ab77e"
+    },
+    {
+      "path": "sdk/ontology/objects/ContratacionPublica.ts",
+      "sha256": "4be32dddb729a420c6a5aa9c16ee63f346ad66bc2cdef50ce9710917239e64b9"
+    },
+    {
+      "path": "sdk/ontology/objects/GobernadorMercadoEntrada.ts",
+      "sha256": "3ea1ae14f828634a9982175b8ebc26a7192c2705c577140309c012cb55aa29a9"
+    },
+    {
+      "path": "sdk/ontology/objects/NormativaLey4725.ts",
+      "sha256": "c0398c23e4b92efa3889cfb56a89019df674b42d39db8f7615d3ff5790e54485"
+    },
+    {
+      "path": "sdk/ontology/objects/ProveedoresDelEstado.ts",
+      "sha256": "970ccac04279025764c942d89ed5061f3b805e095071af7fecd5e4f6efe1816c"
+    },
+    {
+      "path": "sdk/ontology/objects/RegistroMercantil.ts",
+      "sha256": "334188582581f7842dcaeb2634dda589997c49f7ba1ebb7a62403698d48740ce"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
