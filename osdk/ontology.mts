@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,299 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objProveedoresDelEstado = defineObject({
-  apiName: "ProveedoresDelEstado",
-  displayName: "Registro de Proveedores del Estado (RPE)",
-  pluralDisplayName: "Registro de Proveedores del Estado (RPE)s",
-  description: "A supplier entity registered in the RPE (Registro de Proveedores del Estado) maintained by DGCP under Ley 47-25 Art. 172. Tracks registration status, category, and eligibility for",
-  primaryKeyPropertyApiName: "proveedorId",
-  titlePropertyApiName: "proveedorId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIso3166DomSchemeEntry = defineObject({
+  apiName: "Iso3166DomSchemeEntry",
+  displayName: "ISO3166-DOM Scheme Entry",
+  pluralDisplayName: "ISO3166-DOM Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-DOM).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    proveedorId: str(),
-    razonSocial: str(),
-    rncNumber: str(),
-    registroMercantilNumber: str(),
-    esMipyme: bool(),
-    categoriaRpe: str(),
-    estadoRegistro: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objContratacionPublica = defineObject({
-  apiName: "ContratacionPublica",
-  displayName: "Contratación Pública",
-  pluralDisplayName: "Contratación Públicas",
-  description: "A public-sector procurement process governed by Ley 47-25 de Contrataciones Públicas (28 July 2025) and its Reglamento Decreto 52-26. Tracks procurement type, phase, and awarded su",
-  primaryKeyPropertyApiName: "contratacionId",
-  titlePropertyApiName: "contratacionId",
+export const objIso3166DomConceptNode = defineObject({
+  apiName: "Iso3166DomConceptNode",
+  displayName: "ISO3166-DOM Concept Node",
+  pluralDisplayName: "ISO3166-DOM Concept Nodes",
+  description: "Deterministic classification node implementing oac.KuniChiikiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    contratacionId: str(),
-    tipoContratacion: str(),
-    faseActual: str(),
-    entidadContratante: str(),
-    presupuestoReferencial: dbl(),
-    esReservadoMipyme: bool(),
-    fechaApertura: ts(),
-    proveedorId: str(),
-    gobernadorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objRegistroMercantil = defineObject({
-  apiName: "RegistroMercantil",
-  displayName: "Registro Mercantil",
-  pluralDisplayName: "Registro Mercantils",
-  description: "A commercial registration record from Cámara de Comercio y Producción, required for supplier eligibility under Ley 47-25. Tracks entity type, capital, and registration status.",
-  primaryKeyPropertyApiName: "registroMercantilId",
-  titlePropertyApiName: "registroMercantilId",
+export const objIso3166DomCrosswalkEdge = defineObject({
+  apiName: "Iso3166DomCrosswalkEdge",
+  displayName: "ISO3166-DOM Crosswalk Edge",
+  pluralDisplayName: "ISO3166-DOM Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISO3166-DOM concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    registroMercantilId: str(),
-    nombreComercial: str(),
-    tipoEntidad: str(),
-    capitalSocial: dbl(),
-    estadoRegistro: str(),
-    fechaConstitucion: ts(),
-    camaraComercio: str(),
-    proveedorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objNormativaLey4725 = defineObject({
-  apiName: "NormativaLey4725",
-  displayName: "Normativa Ley 47-25",
-  pluralDisplayName: "Normativa Ley 47-25s",
-  description: "A regulatory provision from Ley 47-25 de Contrataciones Públicas or its Reglamento Decreto 52-26. Used to validate procurement compliance rules.",
-  primaryKeyPropertyApiName: "normativaId",
-  titlePropertyApiName: "normativaId",
+export const objIso3166DomReceipt = defineObject({
+  apiName: "Iso3166DomReceipt",
+  displayName: "ISO3166-DOM Yataverse Receipt",
+  pluralDisplayName: "ISO3166-DOM Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISO3166-DOM.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    normativaId: str(),
-    articulo: str(),
-    titulo: str(),
-    vigencia: bool(),
-    fechaVigencia: ts(),
-    fuenteNormativa: str(),
-    contratacionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAuditoriaCumplimiento = defineObject({
-  apiName: "AuditoriaCumplimiento",
-  displayName: "Auditoría de Cumplimiento",
-  pluralDisplayName: "Auditoría de Cumplimientos",
-  description: "An audit record verifying a supplier's compliance with procurement requirements under Ley 47-25, including RPE, RNC, and Registro Mercantil checks.",
-  primaryKeyPropertyApiName: "auditoriaId",
-  titlePropertyApiName: "auditoriaId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    auditoriaId: str(),
-    resultadoAuditoria: str(),
-    verificacionRpe: bool(),
-    verificacionRnc: bool(),
-    verificacionRegistroMercantil: bool(),
-    fechaAuditoria: ts(),
-    observaciones: str(),
-    proveedorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGobernadorMercadoEntrada = defineObject({
-  apiName: "GobernadorMercadoEntrada",
-  displayName: "Gobernador de Mercado-Entrada",
-  pluralDisplayName: "Gobernador de Mercado-Entradas",
-  description: "The governance actor responsible for orchestrating market-entry compliance workflows for the Dominican Republic, per the blueprint governor specification.",
-  primaryKeyPropertyApiName: "gobernadorId",
-  titlePropertyApiName: "gobernadorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    gobernadorId: str(),
-    iso3166: str(),
-    estadoOperativo: bool(),
-    versionLey: str(),
-    fechaDespliegue: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkProveedorParticipaEnContratacion = defineLink({
-  apiName: "proveedorParticipaEnContratacion",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objProveedoresDelEstado,
+    object: objIso3166DomSchemeEntry,
     metadata: {
-      apiName: "contrataciones",
-      displayName: "contrataciones",
-      pluralDisplayName: "contrataciones",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objContratacionPublica,
+    object: objIso3166DomConceptNode,
     metadata: {
-      apiName: "proveedores",
-      displayName: "proveedores",
-      pluralDisplayName: "proveedores",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "proveedorId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkProveedorTieneRegistroMercantil = defineLink({
-  apiName: "proveedorTieneRegistroMercantil",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objProveedoresDelEstado,
+    object: objIso3166DomConceptNode,
     metadata: {
-      apiName: "registrosMercantiles",
-      displayName: "registrosMercantiles",
-      pluralDisplayName: "registrosMercantiles",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRegistroMercantil,
+    object: objIso3166DomCrosswalkEdge,
     metadata: {
-      apiName: "proveedor",
-      displayName: "proveedor",
-      pluralDisplayName: "proveedor",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "proveedorId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkContratacionSujetaAnormativa = defineLink({
-  apiName: "contratacionSujetaAnormativa",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objContratacionPublica,
+    object: objIso3166DomSchemeEntry,
     metadata: {
-      apiName: "normativasAplicables",
-      displayName: "normativasAplicables",
-      pluralDisplayName: "normativasAplicables",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objNormativaLey4725,
+    object: objIso3166DomReceipt,
     metadata: {
-      apiName: "contrataciones",
-      displayName: "contrataciones",
-      pluralDisplayName: "contrataciones",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "contratacionId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkProveedorAuditadoEn = defineLink({
-  apiName: "proveedorAuditadoEn",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "iso3166DomToRepositoryAnchor",
   one: {
-    object: objProveedoresDelEstado,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "auditorias",
-      displayName: "auditorias",
-      pluralDisplayName: "auditorias",
+      apiName: "iso3166DomGovernedRecords",
+      displayName: "iso3166DomGovernedRecords",
+      pluralDisplayName: "iso3166DomGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditoriaCumplimiento,
+    object: objIso3166DomSchemeEntry,
     metadata: {
-      apiName: "proveedor",
-      displayName: "proveedor",
-      pluralDisplayName: "proveedor",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "proveedorId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkGobernadorSupervisaContratacion = defineLink({
-  apiName: "gobernadorSupervisaContratacion",
+export const linkToCanonicalParent = defineLink({
+  apiName: "iso3166DomToCanonicalParent",
   one: {
-    object: objGobernadorMercadoEntrada,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "contratacionesSupervisadas",
-      displayName: "contratacionesSupervisadas",
-      pluralDisplayName: "contratacionesSupervisadas",
+      apiName: "iso3166DomSchemeItems",
+      displayName: "iso3166DomSchemeItems",
+      pluralDisplayName: "iso3166DomSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objContratacionPublica,
+    object: objIso3166DomSchemeEntry,
     metadata: {
-      apiName: "gobernador",
-      displayName: "gobernador",
-      pluralDisplayName: "gobernador",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gobernadorId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionRegistrarProveedorRpe = defineCreateObjectAction({
-  objectType: objProveedoresDelEstado,
-  apiName: "registrar-proveedor-rpe",
-  displayName: "Registrar Proveedor en RPE",
-  description: "Register a new supplier in the Registro de Proveedores del Estado, validating RNC and Registro Mercantil prerequisites under Ley 47-25 Art. 172.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIso3166DomSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISO3166-DOM scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    proveedorId: reqStr(),
-    razonSocial: reqStr(),
-    rncNumber: reqStr(),
-    registroMercantilNumber: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -330,17 +363,17 @@ export const actionRegistrarProveedorRpe = defineCreateObjectAction({
   },
 });
 
-export const actionAbrirContratacionPublica = defineCreateObjectAction({
-  objectType: objContratacionPublica,
-  apiName: "abrir-contratacion-publica",
-  displayName: "Abrir Contratación Pública",
-  description: "Initiate a new public procurement process under DGCP authority, selecting procurement type and determining MIPYME reserved-contract eligibility.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIso3166DomConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISO3166-DOM concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    contratacionId: reqStr(),
-    tipoContratacion: reqStr(),
-    faseActual: reqStr(),
-    entidadContratante: reqStr(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -349,55 +382,17 @@ export const actionAbrirContratacionPublica = defineCreateObjectAction({
   },
 });
 
-export const actionEjecutarAuditoriaCumplimiento = defineCreateObjectAction({
-  objectType: objAuditoriaCumplimiento,
-  apiName: "ejecutar-auditoria-cumplimiento",
-  displayName: "Ejecutar Auditoría de Cumplimiento",
-  description: "Run a compliance audit on a supplier verifying RPE, RNC, and Registro Mercantil registrations against current Ley 47-25 requirements.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIso3166DomCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISO3166-DOM.",
   status: "active",
   parameterConfiguration: {
-    auditoriaId: reqStr(),
-    resultadoAuditoria: reqStr(),
-    verificacionRpe: reqBool(),
-    verificacionRnc: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActualizarEstadoRegistroMercantil = defineCreateObjectAction({
-  objectType: objRegistroMercantil,
-  apiName: "actualizar-estado-registro-mercantil",
-  displayName: "Actualizar Estado Registro Mercantil",
-  description: "Update the commercial registration status (activo, disuelto, cancelado) from Cámara de Comercio y Producción records.",
-  status: "active",
-  parameterConfiguration: {
-    registroMercantilId: reqStr(),
-    nombreComercial: reqStr(),
-    tipoEntidad: reqStr(),
-    capitalSocial: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDesplegarGobernadorMercadoEntrada = defineCreateObjectAction({
-  objectType: objGobernadorMercadoEntrada,
-  apiName: "desplegar-gobernador-mercado-entrada",
-  displayName: "Desplegar Gobernador de Mercado-Entrada",
-  description: "Deploy or redeploy the market-entry compliance governor actor for the Dominican Republic jurisdiction.",
-  status: "active",
-  parameterConfiguration: {
-    gobernadorId: reqStr(),
-    iso3166: reqStr(),
-    estadoOperativo: reqBool(),
-    versionLey: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
