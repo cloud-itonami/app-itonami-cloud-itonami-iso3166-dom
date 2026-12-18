@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProveedoresDelEstado } from './ProveedoresDelEstado.js';
+import type { Iso3166DomConceptNode } from './Iso3166DomConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegistroMercantil {
+export namespace Iso3166DomCrosswalkEdge {
   export type PropertyKeys =
-    | 'camaraComercio'
-    | 'capitalSocial'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'estadoRegistro'
     | 'executionMode'
-    | 'fechaConstitucion'
     | 'governanceStatus'
-    | 'nombreComercial'
-    | 'proveedorId'
-    | 'registroMercantilId'
-    | 'tipoEntidad'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proveedor: $SingleLinkAccessor<ProveedoresDelEstado>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166DomConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CamaraComercio'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly camaraComercio: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapitalSocial'
+     *   display name: 'ConceptNodeId'
      */
-    readonly capitalSocial: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace RegistroMercantil {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EstadoRegistro'
+     *   display name: 'EgressPermitted'
      */
-    readonly estadoRegistro: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,39 +76,39 @@ export namespace RegistroMercantil {
     /**
      *   property status: active
      *
-     *   display name: 'FechaConstitucion'
-     */
-    readonly fechaConstitucion: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NombreComercial'
+     *   display name: 'MappingRelation'
      */
-    readonly nombreComercial: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProveedorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proveedorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistroMercantilId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registroMercantilId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TipoEntidad'
+     *   display name: 'TargetConceptCode'
      */
-    readonly tipoEntidad: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +124,35 @@ export namespace RegistroMercantil {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegistroMercantil, RegistroMercantil.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166DomCrosswalkEdge, Iso3166DomCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistroMercantil.Props = keyof RegistroMercantil.Props,
-  > = $Osdk.Instance<RegistroMercantil, OPTIONS, K>;
+    K extends keyof Iso3166DomCrosswalkEdge.Props = keyof Iso3166DomCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166DomCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistroMercantil.Props = keyof RegistroMercantil.Props,
+    K extends keyof Iso3166DomCrosswalkEdge.Props = keyof Iso3166DomCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegistroMercantil extends $ObjectTypeDefinition {
+export interface Iso3166DomCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegistroMercantil';
-  primaryKeyApiName: 'registroMercantilId';
+  apiName: 'Iso3166DomCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegistroMercantil.ObjectSet;
-    props: RegistroMercantil.Props;
-    linksType: RegistroMercantil.Links;
-    strictProps: RegistroMercantil.StrictProps;
-    requiredProps: 'registroMercantilId';
-    apiName: 'RegistroMercantil';
-    description: 'A commercial registration record from Cámara de Comercio y Producción, required for supplier eligibility under Ley 47-25. Tracks entity type, capital, and registration status.';
-    displayName: 'Registro Mercantil';
+    objectSet: Iso3166DomCrosswalkEdge.ObjectSet;
+    props: Iso3166DomCrosswalkEdge.Props;
+    linksType: Iso3166DomCrosswalkEdge.Links;
+    strictProps: Iso3166DomCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166DomCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-DOM concepts to external registries.';
+    displayName: 'ISO3166-DOM Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +160,30 @@ export interface RegistroMercantil extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proveedor: $ObjectMetadata.Link<ProveedoresDelEstado, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166DomConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'registroMercantilId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CamaraComercio'
+       *   display name: 'CanonicalTargetId'
        */
-      camaraComercio: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapitalSocial'
+       *   display name: 'ConceptNodeId'
        */
-      capitalSocial: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +193,15 @@ export interface RegistroMercantil extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EstadoRegistro'
+       *   display name: 'EgressPermitted'
        */
-      estadoRegistro: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,39 +211,39 @@ export interface RegistroMercantil extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FechaConstitucion'
-       */
-      fechaConstitucion: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NombreComercial'
+       *   display name: 'MappingRelation'
        */
-      nombreComercial: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProveedorId'
+       *   display name: 'OntologyVerificationState'
        */
-      proveedorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistroMercantilId'
+       *   display name: 'RepositoryAnchorId'
        */
-      registroMercantilId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TipoEntidad'
+       *   display name: 'TargetConceptCode'
        */
-      tipoEntidad: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +257,21 @@ export interface RegistroMercantil extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegistroMercantil';
+    rid: 'ri.Iso3166DomCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'registroMercantilId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegistroMercantil = {
+export const Iso3166DomCrosswalkEdge = {
   type: 'object',
-  apiName: 'RegistroMercantil',
+  apiName: 'Iso3166DomCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'registroMercantilId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegistroMercantil',
+    rid: 'ri.Iso3166DomCrosswalkEdge',
   },
-} satisfies RegistroMercantil & { internalDoNotUseMetadata: { rid: string } } as RegistroMercantil;
+} satisfies Iso3166DomCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166DomCrosswalkEdge;

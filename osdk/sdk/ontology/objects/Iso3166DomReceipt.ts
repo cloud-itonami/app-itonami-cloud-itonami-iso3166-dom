@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ContratacionPublica } from './ContratacionPublica.js';
+import type { Iso3166DomSchemeEntry } from './Iso3166DomSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NormativaLey4725 {
+export namespace Iso3166DomReceipt {
   export type PropertyKeys =
-    | 'articulo'
-    | 'contratacionId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fechaVigencia'
-    | 'fuenteNormativa'
     | 'governanceStatus'
-    | 'normativaId'
-    | 'titulo'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vigencia';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly contrataciones: $SingleLinkAccessor<ContratacionPublica>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166DomSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Articulo'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly articulo: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContratacionId'
-     */
-    readonly contratacionId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,33 +64,45 @@ export namespace NormativaLey4725 {
     /**
      *   property status: active
      *
-     *   display name: 'FechaVigencia'
-     */
-    readonly fechaVigencia: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FuenteNormativa'
-     */
-    readonly fuenteNormativa: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NormativaId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly normativaId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Titulo'
+     *   display name: 'ReceiptId'
      */
-    readonly titulo: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace NormativaLey4725 {
     /**
      *   property status: active
      *
-     *   display name: 'Vigencia'
+     *   display name: 'VerifiedAt'
      */
-    readonly vigencia: $PropType['boolean'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NormativaLey4725, NormativaLey4725.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166DomReceipt, Iso3166DomReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NormativaLey4725.Props = keyof NormativaLey4725.Props,
-  > = $Osdk.Instance<NormativaLey4725, OPTIONS, K>;
+    K extends keyof Iso3166DomReceipt.Props = keyof Iso3166DomReceipt.Props,
+  > = $Osdk.Instance<Iso3166DomReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NormativaLey4725.Props = keyof NormativaLey4725.Props,
+    K extends keyof Iso3166DomReceipt.Props = keyof Iso3166DomReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NormativaLey4725 extends $ObjectTypeDefinition {
+export interface Iso3166DomReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NormativaLey4725';
-  primaryKeyApiName: 'normativaId';
+  apiName: 'Iso3166DomReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NormativaLey4725.ObjectSet;
-    props: NormativaLey4725.Props;
-    linksType: NormativaLey4725.Links;
-    strictProps: NormativaLey4725.StrictProps;
-    requiredProps: 'normativaId';
-    apiName: 'NormativaLey4725';
-    description: 'A regulatory provision from Ley 47-25 de Contrataciones Públicas or its Reglamento Decreto 52-26. Used to validate procurement compliance rules.';
-    displayName: 'Normativa Ley 47-25';
+    objectSet: Iso3166DomReceipt.ObjectSet;
+    props: Iso3166DomReceipt.Props;
+    linksType: Iso3166DomReceipt.Links;
+    strictProps: Iso3166DomReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166DomReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-DOM.';
+    displayName: 'ISO3166-DOM Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface NormativaLey4725 extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contrataciones: $ObjectMetadata.Link<ContratacionPublica, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166DomSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'normativaId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Articulo'
+       *   display name: 'CanonicalTargetId'
        */
-      articulo: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContratacionId'
-       */
-      contratacionId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +199,45 @@ export interface NormativaLey4725 extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FechaVigencia'
-       */
-      fechaVigencia: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FuenteNormativa'
-       */
-      fuenteNormativa: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NormativaId'
+       *   display name: 'OntologyVerificationState'
        */
-      normativaId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Titulo'
+       *   display name: 'ReceiptId'
        */
-      titulo: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface NormativaLey4725 extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Vigencia'
+       *   display name: 'VerifiedAt'
        */
-      vigencia: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.NormativaLey4725';
+    rid: 'ri.Iso3166DomReceipt';
     status: 'ACTIVE';
-    titleProperty: 'normativaId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NormativaLey4725 = {
+export const Iso3166DomReceipt = {
   type: 'object',
-  apiName: 'NormativaLey4725',
+  apiName: 'Iso3166DomReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'normativaId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NormativaLey4725',
+    rid: 'ri.Iso3166DomReceipt',
   },
-} satisfies NormativaLey4725 & { internalDoNotUseMetadata: { rid: string } } as NormativaLey4725;
+} satisfies Iso3166DomReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166DomReceipt;
